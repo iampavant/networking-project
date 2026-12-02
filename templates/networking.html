@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}
+<a class="back" href="/">← Dashboard</a><section class="hero"><div><p class="eyebrow">LEARNING CORNER</p><h1>Networking Notes</h1><p class="muted">Short explanations connected to this project.</p></div></section>
+<div class="notes-grid">
+<article class="panel"><h2>IP address</h2><p>An IP address identifies a device/interface on an IP network. This app accepts IPv4 addresses such as <code>192.168.1.10</code>.</p></article>
+<article class="panel"><h2>TCP/IP</h2><p>TCP/IP is the family of protocols used to communicate across networks. IP handles addressing and delivery; TCP provides reliable, ordered data transport.</p></article>
+<article class="panel"><h2>Ping and ICMP</h2><p>Ping commonly uses ICMP echo messages to test whether a host responds. A failed ping does not always mean a device is down; firewalls may block it.</p></article>
+<article class="panel"><h2>Troubleshooting</h2><p>Check the address, local connection, gateway, and whether the target allows ping. Compare results over time rather than relying on one check.</p></article>
+<article class="panel"><h2>DNS / DHCP / MAC</h2><p>DNS maps names to IP addresses. DHCP leases IP configuration to devices. A MAC address identifies a network interface on the local link.</p></article>
+<article class="panel"><h2>TCP vs UDP</h2><p>TCP is connection-oriented and reliable. UDP is connectionless with lower overhead; applications handle any needed reliability.</p></article>
+</div>{% endblock %}

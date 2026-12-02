@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero"><div><p class="eyebrow">NETWORK VISIBILITY</p><h1>Network Health</h1><p class="muted">Keep a simple record of devices and their reachability.</p></div>
+<div class="stats"><div><strong>{{ total }}</strong><span>Devices</span></div><div><strong>{{ online }}</strong><span>Online</span></div></div></section>
+<section class="panel"><h2>Add a device</h2><form method="post" action="/devices" class="add-form">
+<label>Device name<input name="name" placeholder="My laptop" required maxlength="60"></label>
+<label>IPv4 address<input name="ip" placeholder="192.168.1.10" required inputmode="decimal"></label>
+<button>Add device</button></form><p class="hint">Use a device on your own network or one you have permission to check.</p></section>
+<section class="panel"><div class="section-head"><h2>Devices</h2><span class="muted">{{ total }} saved</span></div>
+{% if devices %}<div class="table-wrap"><table><thead><tr><th>Device</th><th>IP address</th><th>Status</th><th>Response</th><th>Last checked</th><th>Actions</th></tr></thead><tbody>
+{% for d in devices %}<tr><td>{{ d.name }}</td><td class="mono">{{ d.ip }}</td><td>{% if d.status == 'Online' %}<span class="pill online">Online</span>{% elif d.status == 'Offline' %}<span class="pill offline">Offline</span>{% else %}<span class="pill unknown">Not checked</span>{% endif %}</td>
+<td>{% if d.response_ms is not none %}{{ d.response_ms }} ms{% else %}—{% endif %}</td><td>{{ d.checked_at or "—" }}</td><td class="actions">
+<form method="post" action="/check/{{ d.id }}"><button class="small">Check</button></form><a class="small-link" href="/history/{{ d.id }}">History</a>
+<form method="post" action="/delete/{{ d.id }}" onsubmit="return confirm('Remove this device and its history?')"><button class="small danger">Remove</button></form></td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p class="empty">No devices yet. Add one above to begin.</p>{% endif %}</section>
+{% endblock %}
